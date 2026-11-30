@@ -1,0 +1,16 @@
+/* Shared by the hand-drawn diagrams (*.html): the app's font and colours.
+   Blue (#3157E8) is our code, amber (#FFC845) what we call or store from outside. */
+@font-face { font-family: Figtree; src: url(../../../../app/assets/fonts/Figtree-Variable.ttf); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; font-family: Figtree, Arial, sans-serif; }
+.zone { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: #4A5670; }
+.title { font-size: 21px; font-weight: 800; fill: #1D2340; }
+.head { font-size: 15px; font-weight: 800; fill: #1D2340; }
+.text { font-size: 15px; fill: #4A5670; }
+.chip { font-size: 14px; font-weight: 600; fill: #1D2340; }
+.mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 12.5px; fill: #3157E8; }
+.code { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 11.5px; fill: #1D2340; }
+.label { font-size: 14px; font-weight: 700; fill: #1D2340; }
+.sub { font-size: 13px; fill: #4A5670; }
+.wire { fill: none; stroke: #4A5670; stroke-width: 2.2; marker-end: url(#head); }
+.dash { stroke-dasharray: 6 5; }

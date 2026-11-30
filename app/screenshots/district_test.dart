@@ -35,7 +35,7 @@ class _District extends CustomPainter {
       IsoProjection(
         tile: tile,
         unit: tile * 18 / 34,
-        origin: Offset(size.width * 0.58, size.height * 0.12),
+        origin: Offset(size.width * 0.58, size.height * 0.3),
       ),
       archipelago.firstWhere((i) => i.id == IslandId.actionsEtf).tiles,
       grown: [for (var i = 0; i < 12; i++) i < done ? 1.0 : 0.0],

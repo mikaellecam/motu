@@ -37,12 +37,12 @@ export function runs(text, base = {}) {
 
 export const P = (text, opts = {}) => new Paragraph({
   children: runs(text, opts.run),
-  spacing: { after: 120, line: 288 },
+  spacing: { after: 100, line: 276 },
   alignment: opts.align ?? AlignmentType.JUSTIFIED,
   ...opts.para,
 });
 
-export const H1 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun(fr(text))] });
+export const H1 = (text, { newPage = false } = {}) => new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: newPage, children: [new TextRun(fr(text))] });
 export const H2 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(fr(text))] });
 export const H3 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun(fr(text))] });
 
@@ -123,9 +123,11 @@ function phone(file, { top = 0, height = 2250 } = {}) {
   return out;
 }
 
-function wide(file) {
+// trim: cut the flat sea (AppColors.sea) down to a margin around the drawing.
+function wide(file, trim) {
   const out = join(work, `w${n++}.jpg`);
-  execFileSync('magick', [file, '-resize', '1600x', '-bordercolor', '#C9D3DA', '-border', '3', '-quality', '86', out]);
+  const cut = trim ? ['-fuzz', '3%', '-trim', '+repage', '-bordercolor', '#86D9EC', '-border', '6%'] : [];
+  execFileSync('magick', [file, ...cut, '-resize', '1600x', '-bordercolor', '#C9D3DA', '-border', '3', '-quality', '86', out]);
   return out;
 }
 
@@ -153,10 +155,10 @@ const noBorders = {
   insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
 };
 
-// Screenshots three to a row: [[file, caption, crop?], …], files in docs/screenshots.
+// Screenshots three (or four) to a row: [[file, caption, crop?], …], files in docs/screenshots.
 export function screens(dir, items, perRow = 3) {
   const colDxa = Math.floor(TEXT_DXA / perRow);
-  const imgPx = perRow === 3 ? 165 : 230;
+  const imgPx = { 3: 165, 4: 128 }[perRow] ?? 230;
   const rows = [];
   for (let i = 0; i < items.length; i += perRow) {
     const cells = items.slice(i, i + perRow).map(([f, text, crop]) => {
@@ -182,8 +184,8 @@ export function screens(dir, items, perRow = 3) {
 }
 
 // One wide image (a landscape screenshot or a diagram), at most maxCm high.
-export function wideFigure(file, text, { maxCm = 21, widthFrac = 1, diagram = false, numbered = true } = {}) {
-  const out = diagram ? file : wide(file);
+export function wideFigure(file, text, { maxCm = 21, widthFrac = 1, diagram = false, numbered = true, trim = false } = {}) {
+  const out = diagram ? file : wide(file, trim);
   const [w, h] = size(out);
   let px = TEXT_PX * widthFrac;
   const maxPx = (maxCm / 2.54) * 96;
