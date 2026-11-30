@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Builds docs/report/rapport.docx, the school report",
   "scripts": {
-    "diagrams": "for f in diagrams/*.mmd; do mmdc -q -c mermaid.json -i \"$f\" -o \"${f%.mmd}.png\" -b white -s 2; done",
+    "diagrams": "for f in diagrams/*.mmd; do mmdc -q -c mermaid.json -i \"$f\" -o \"${f%.mmd}.png\" -b white -s 2; done; for f in diagrams/*.html; do s=$(grep -o '<svg width=\"[0-9]*\" height=\"[0-9]*\"' \"$f\" | grep -o '[0-9]\\+' | paste -sd,); google-chrome-stable --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=3 --window-size=$s --screenshot=\"$PWD/${f%.html}.png\" \"file://$PWD/$f\"; done",
     "build": "node build.mjs"
   },
   "devDependencies": {

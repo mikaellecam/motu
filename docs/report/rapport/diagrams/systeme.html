@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Figure « Les deux programmes et les deux sources de données », drawn by hand
+     instead of Mermaid. `npm run diagrams` renders it to systeme.png (headless Chrome).
+     Blue: our two programs. Amber: the services we call. -->
+<html lang="fr">
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<body>
+<svg width="1100" height="460" viewBox="0 0 1100 460">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4A5670"/>
+    </marker>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1D2340" flood-opacity=".10"/>
+    </filter>
+
+    <clipPath id="c-app"><rect x="40" y="48" width="230" height="364" rx="16"/></clipPath>
+    <clipPath id="c-api"><rect x="420" y="48" width="250" height="166" rx="16"/></clipPath>
+    <clipPath id="c-td"><rect x="810" y="48" width="260" height="166" rx="16"/></clipPath>
+    <clipPath id="c-fx"><rect x="810" y="290" width="260" height="122" rx="16"/></clipPath>
+  </defs>
+
+  <!-- The phone -->
+  <rect x="20" y="14" width="270" height="432" rx="38" fill="#F4F8FA" stroke="#B9C6CF" stroke-width="2"/>
+  <rect x="125" y="26" width="60" height="8" rx="4" fill="#B9C6CF"/>
+  <text class="zone" x="155" y="432" text-anchor="middle">TÉLÉPHONE</text>
+  <g filter="url(#lift)">
+    <rect x="40" y="48" width="230" height="364" rx="16" fill="#fff"/>
+  </g>
+  <rect x="40" y="48" width="230" height="9" fill="#3157E8" clip-path="url(#c-app)"/>
+  <rect x="40" y="48" width="230" height="364" rx="16" fill="none" stroke="#3157E8" stroke-width="2"/>
+  <text class="title" x="60" y="92">Application Flutter</text>
+  <text class="text" x="60" y="120">Tout ce que fait l'utilisateur.</text>
+  <text class="text" x="60" y="140">Marche hors ligne une fois</text>
+  <text class="text" x="60" y="160">son cache rempli.</text>
+  <g>
+    <rect x="60" y="184" width="190" height="34" rx="17" fill="#EEF2FD"/>
+    <text class="chip" x="78" y="206">Riverpod · l'état</text>
+    <rect x="60" y="228" width="190" height="34" rx="17" fill="#EEF2FD"/>
+    <text class="chip" x="78" y="250">drift · SQLite</text>
+    <rect x="60" y="272" width="190" height="34" rx="17" fill="#EEF2FD"/>
+    <text class="chip" x="78" y="294">dio · le réseau</text>
+  </g>
+  <text class="sub" x="60" y="336">Portefeuilles, progression</text>
+  <text class="sub" x="60" y="354">et cache des cours, sur</text>
+  <text class="sub" x="60" y="372">l'appareil.</text>
+
+  <!-- Our backend -->
+  <rect x="404" y="14" width="282" height="236" rx="22" fill="#F4F8FA" stroke="#B9C6CF" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="zone" x="545" y="236" text-anchor="middle">AUTO-HÉBERGÉ · DOCKER</text>
+  <g filter="url(#lift)">
+    <rect x="420" y="48" width="250" height="166" rx="16" fill="#fff"/>
+  </g>
+  <rect x="420" y="48" width="250" height="9" fill="#3157E8" clip-path="url(#c-api)"/>
+  <rect x="420" y="48" width="250" height="166" rx="16" fill="none" stroke="#3157E8" stroke-width="2"/>
+  <text class="title" x="440" y="92">Backend Go</text>
+  <text class="text" x="440" y="118">net/http · SQLite</text>
+  <text class="text" x="440" y="142">Garde la clé, et l'historique</text>
+  <text class="text" x="440" y="162">depuis 2000 pour tous.</text>
+  <text class="mono" x="440" y="188">/v1/assets  /history  /quotes</text>
+  <text class="mono" x="440" y="204">/calendar  /livret  /content</text>
+
+  <!-- The services we call -->
+  <text class="zone" x="940" y="34" text-anchor="middle">SERVICES EXTERNES</text>
+  <g filter="url(#lift)">
+    <rect x="810" y="48" width="260" height="166" rx="16" fill="#fff"/>
+  </g>
+  <rect x="810" y="48" width="260" height="9" fill="#FFC845" clip-path="url(#c-td)"/>
+  <rect x="810" y="48" width="260" height="166" rx="16" fill="none" stroke="#E0A800" stroke-width="2"/>
+  <text class="title" x="830" y="92">Twelve Data</text>
+  <text class="text" x="830" y="118">Cours quotidiens, cotations.</text>
+  <rect x="830" y="140" width="220" height="56" rx="10" fill="#FFF4D6"/>
+  <text class="chip" x="844" y="163">Clé privée, plan gratuit</text>
+  <text class="sub" x="844" y="183">8 crédits / min, 800 / jour</text>
+
+  <g filter="url(#lift)">
+    <rect x="810" y="290" width="260" height="122" rx="16" fill="#fff"/>
+  </g>
+  <rect x="810" y="290" width="260" height="9" fill="#FFC845" clip-path="url(#c-fx)"/>
+  <rect x="810" y="290" width="260" height="122" rx="16" fill="none" stroke="#E0A800" stroke-width="2"/>
+  <text class="title" x="830" y="334">Frankfurter</text>
+  <text class="text" x="830" y="360">Taux de change de la BCE.</text>
+  <rect x="830" y="372" width="100" height="26" rx="13" fill="#FFF4D6"/>
+  <text class="chip" x="844" y="390">Sans clé</text>
+
+  <!-- The calls -->
+  <path class="wire" d="M270 112 H418"/>
+  <text class="label" x="338" y="102" text-anchor="middle">REST + JSON</text>
+
+  <path class="wire" d="M670 112 H808"/>
+  <text class="label" x="748" y="102" text-anchor="middle">chaque soir</text>
+  <text class="sub" x="748" y="134" text-anchor="middle">après la clôture,</text>
+  <text class="sub" x="748" y="150" text-anchor="middle">dans un budget</text>
+  <text class="sub" x="748" y="166" text-anchor="middle">de crédits</text>
+
+  <path class="wire" d="M655 214 V330 H808"/>
+  <text class="label" x="643" y="316" text-anchor="end">USD → EUR, chaque jour</text>
+
+  <path class="wire" d="M270 384 H808"/>
+  <text class="label" x="540" y="374" text-anchor="middle">REST + JSON, en direct : les taux de change</text>
+</svg>
+</body>
+</html>

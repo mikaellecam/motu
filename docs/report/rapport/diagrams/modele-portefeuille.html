@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Figure « Les tables utilisateur autour d'un portefeuille », drawn by hand instead of Mermaid.
+     `npm run diagrams` renders it to modele-portefeuille.png (headless Chrome). Columns from
+     app/lib/data/local/tables.dart; positions are not stored, they are read from fills. -->
+<html lang="fr">
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<body>
+<svg width="1060" height="429" viewBox="0 0 1060 429">
+  <defs>
+    <marker id="many" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 6 H12 M12 0 L4 6 L12 12" fill="none" stroke="#4A5670" stroke-width="1.6"/>
+    </marker>
+    <marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 6 H12 M7 0 V12" fill="none" stroke="#4A5670" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect x="20" y="14" width="210" height="78" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M20 26 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="32" y="35">cash_ledger</text>
+  <text class="code" x="32" y="64">date · amountCents</text>
+  <text class="code" x="32" y="81">kind</text>
+  <text class="sub" style="font-size:12px" x="218" y="81" text-anchor="end">départ, achat, frais…</text>
+  <rect x="20" y="120" width="210" height="78" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M20 132 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="32" y="141">wallet_values</text>
+  <text class="code" x="32" y="170">date · valueCents</text>
+  <text class="code" x="32" y="187">flowCents</text>
+  <text class="sub" style="font-size:12px" x="218" y="187" text-anchor="end">versements du jour</text>
+  <rect x="20" y="226" width="210" height="78" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M20 238 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="32" y="247">journal_entries</text>
+  <text class="code" x="32" y="276">simDate · decision</text>
+  <text class="code" x="32" y="293">reason</text>
+  <text class="sub" style="font-size:12px" x="218" y="293" text-anchor="end">après un arrêt</text>
+  <rect x="20" y="332" width="210" height="78" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M20 344 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="32" y="353">companion_log</text>
+  <text class="code" x="32" y="382">rule · firedAt</text>
+  <text class="code" x="32" y="399">dismissedAt</text>
+  <rect x="450" y="70" width="210" height="197" rx="12" fill="#fff" stroke="#3157E8" stroke-width="2"/>
+  <path d="M450 82 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#3157E8"/>
+  <text class="mono" style="font-weight:700;fill:#fff" x="462" y="91">wallets</text>
+  <text class="code" x="462" y="120">id</text>
+  <text class="code" x="462" y="137">kind</text>
+  <text class="sub" style="font-size:12px" x="648" y="137" text-anchor="end">live ou trip</text>
+  <text class="code" x="462" y="154">name</text>
+  <text class="code" x="462" y="171">startDate</text>
+  <text class="code" x="462" y="188">simDate</text>
+  <text class="sub" style="font-size:12px" x="648" y="188" text-anchor="end">le jour du voyage</text>
+  <text class="code" x="462" y="205">difficulty</text>
+  <text class="code" x="462" y="222">params</text>
+  <text class="sub" style="font-size:12px" x="648" y="222" text-anchor="end">JSON</text>
+  <text class="code" x="462" y="239">status</text>
+  <text class="code" x="462" y="256">reachedToday</text>
+  <rect x="830" y="14" width="210" height="78" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M830 26 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="842" y="35">dca_plans</text>
+  <text class="code" x="842" y="64">assetId · amountCents</text>
+  <text class="code" x="842" y="81">frequency · active</text>
+  <rect x="830" y="150" width="210" height="112" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M830 162 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="842" y="171">orders</text>
+  <text class="code" x="842" y="200">assetId · side · type</text>
+  <text class="code" x="842" y="217">amountCents</text>
+  <text class="sub" style="font-size:12px" x="1028" y="217" text-anchor="end">ou quantityMicros</text>
+  <text class="code" x="842" y="234">limitPrice · stopPrice</text>
+  <text class="code" x="842" y="251">status · cancelReason</text>
+  <rect x="830" y="320" width="210" height="95" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/>
+  <path d="M830 332 a12 12 0 0 1 12 -12 h186 a12 12 0 0 1 12 12 v18 h-210 z" fill="#EEF2FD"/>
+  <text class="mono" style="font-weight:700;fill:#3157E8" x="842" y="341">fills</text>
+  <text class="code" x="842" y="370">orderId</text>
+  <text class="sub" style="font-size:12px" x="1028" y="370" text-anchor="end">unique</text>
+  <text class="code" x="842" y="387">price · quantityMicros</text>
+  <text class="code" x="842" y="404">fxRate · feesCents</text>
+  <path d="M450 168.5 H430" fill="none" stroke="#4A5670" stroke-width="1.8"/>
+  <path d="M430 53.0 V371.0" fill="none" stroke="#4A5670" stroke-width="1.8"/>
+  <circle cx="430" cy="168.5" r="3.5" fill="#4A5670"/>
+  <path d="M660 168.5 H680" fill="none" stroke="#4A5670" stroke-width="1.8"/>
+  <path d="M680 53.0 V367.5" fill="none" stroke="#4A5670" stroke-width="1.8"/>
+  <circle cx="680" cy="168.5" r="3.5" fill="#4A5670"/>
+  <path d="M430 53.0 H232" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="244" y="45.0">liquidités = leur somme</text>
+  <path d="M430 159.0 H232" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="244" y="151.0">une par jour clos</text>
+  <path d="M430 265.0 H232" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="244" y="257.0">les décisions d’un voyage</text>
+  <path d="M430 371.0 H232" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="244" y="363.0">moments déjà montrés</text>
+  <path d="M680 53.0 H828" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="816" y="45.0" text-anchor="end">possède</text>
+  <path d="M680 206.0 H828" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="816" y="198.0" text-anchor="end">passe</text>
+  <path d="M680 367.5 H828" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="816" y="359.5" text-anchor="end">positions déduites de</text>
+  <path d="M1000 92 V148" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="990" y="126.0" text-anchor="end">un ordre par période</text>
+  <path d="M1000 262 V318" fill="none" stroke="#4A5670" stroke-width="1.8" marker-end="url(#one)"/>
+  <text class="sub" style="font-weight:600;fill:#1D2340" x="990" y="296.0" text-anchor="end">exécuté une fois au plus</text>
+  <path d="M456 301 H496" stroke="#4A5670" stroke-width="1.8" marker-end="url(#many)"/>
+  <text class="sub" x="508" y="305">plusieurs lignes</text>
+  <path d="M456 325 H496" stroke="#4A5670" stroke-width="1.8" marker-end="url(#one)"/>
+  <text class="sub" x="508" y="329">au plus une</text>
+</svg>
+</body>
+</html>

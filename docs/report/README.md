@@ -57,12 +57,13 @@ python3 docs/report/test_list.py app.json go.json > docs/report/tests.md
 ## Building the report
 
 `rapport.docx` is generated: its text, tables and figure choices are in `rapport/build.mjs`, its French
-diagrams in `rapport/diagrams/*.mmd`. With node and ImageMagick (`magick`):
+diagrams in `rapport/diagrams/`: Mermaid (`*.mmd`), or drawn by hand in SVG (`*.html`, the system diagram) and
+screenshotted by headless Chrome (`google-chrome-stable`). With node and ImageMagick (`magick`):
 
 ```sh
 cd docs/report/rapport
 npm install --no-package-lock
-npm run diagrams   # after a change to a .mmd
+npm run diagrams   # after a change to a .mmd or a diagram .html
 npm run build      # writes ../rapport.docx
 ```
 
